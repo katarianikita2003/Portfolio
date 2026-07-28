@@ -1,128 +1,120 @@
-# Nikita Saini - Portfolio Website
+# Modern Personal Portfolio Website
 
-A modern, minimalistic developer portfolio showcasing blockchain and full-stack development projects. Features a clean design with dark/light theme toggle and smooth animations.
+A highly polished, responsive, and performance-optimized single-page portfolio website for **Nikita Saini - Software & AI Engineer & Blockchain Developer**.
 
-## 🌐 Live Demo
-[View Live Portfolio](#) <!-- Add your deployed URL here -->
+## Tech Stack
+*   **Framework:** React 18
+*   **Build Tool:** Vite
+*   **Language:** TypeScript
+*   **Styling:** Tailwind CSS (v3) + Custom CSS variables
+*   **Animations:** Framer Motion
+*   **Icons:** Lucide React
 
-## ✨ Features
+---
 
-- **Dark/Light Theme**: Elegant theme switcher with localStorage persistence (dark theme as default)
-- **Responsive Design**: Mobile-first approach with smooth transitions
-- **Project Filtering**: Interactive filter for Blockchain, Web, and Mobile projects
-- **Smooth Animations**: Scroll-triggered animations and hover effects
-- **Minimalistic UI**: Clean, professional design focused on content
-- **Social Integration**: Direct links to all social media profiles with icons
+## Design System
+*   **Background:** Deep dark black (`#0C0C0C`)
+*   **Headlines:** Large chrome/silver text gradients
+*   **Accents:** Vibrantly colored button gradients (Purple-Magenta-Orange)
+*   **Card Styles:** Dark-on-dark components with subtle gray borders
+*   **Typography:** Google Font **Kanit** for clean, readable readability
+*   **Effects:** Stacked sticky project cards, custom infinite horizontal testimonial marquee
 
-## 🛠️ Tech Stack
+---
 
-- **Frontend**: HTML5, CSS3, Vanilla JavaScript
-- **Design**: Custom CSS with CSS Variables for theming
-- **Icons**: Inline SVG icons for optimal performance
-- **Animations**: CSS animations with Intersection Observer API
+## Directory Structure
 
-## 📁 Project Structure
-```
-portfolio/
-├── index.html          # Main HTML structure
-├── style.css          # Styles with dark/light theme support
-├── script.js          # JavaScript for interactivity
-├── README.md          # Project documentation
-└── assets/            # Images and other assets (create this folder)
-|     ├── Profile.jpg    # Your profile photo
-|     ├── Pramaan.jpg    # Project screenshots
-|     ├── YieldMax.png
-|     ├── Bot.png
-|     └── BZen.jpg
-```
-
-## 🚀 Quick Start
-
-1. **Clone the repository**
-   ```bash
-   git clone https://github.com/katarianikita2003/portfolio.git
-   cd portfolio
-   ```
-
-Add your assets
-
-Create an assets folder
-Add your project screenshots
-Update image paths in index.html
-
-
-Customize content
-
-Update project descriptions
-Modify skills and experience
-Add your actual project links
-
-
-Deploy
-```
-Can be hosted on GitHub Pages, Netlify, or Vercel
-No build process required - pure HTML/CSS/JS
+```text
+Portfolio/
+├── public/                 # Static assets (Favicons, etc.)
+├── src/
+│   ├── assets/             # Media and graphic resources
+│   │   ├── avatar.png      # Pixar-style profile avatar
+│   │   └── img/            # Snapshot files for projects
+│   ├── components/         # Modular layout components
+│   │   ├── AboutSection.tsx
+│   │   ├── ExperienceSection.tsx
+│   │   ├── Footer.tsx
+│   │   ├── HeroSection.tsx
+│   │   ├── Navbar.tsx
+│   │   ├── ProjectCard.tsx
+│   │   ├── ProjectsSection.tsx
+│   │   ├── ServicesSection.tsx
+│   │   ├── SocialLinks.tsx
+│   │   └── TestimonialsSection.tsx
+│   ├── data/
+│   │   └── portfolio.json  # Main content JSON database
+│   ├── hooks/
+│   │   └── usePortfolio.ts # Typed hook for data loading
+│   ├── types/
+│   │   └── portfolio.ts    # TypeScript type definitions
+│   ├── App.tsx             # Main App layout assembler
+│   ├── index.css           # Global CSS and animation classes
+│   └── main.tsx            # DOM mounting point
+├── package.json            # Node dependencies and build scripts
+└── tailwind.config.js      # Tailwind style tokens
 ```
 
+---
 
-- **🎨 Customization**
+## Installation & Local Execution
 
-- Changing Colors
-- Edit CSS variables in style.css:
-- ```
-css:root {
-    --black: #000000;
-    --white: #ffffff;
-    --gray-600: #4a4a4a;
-    /* Add more custom colors */
-}
+### 1. Install Dependencies
+```bash
+npm install
 ```
 
-- Adding New Projects
-- Add a new project card in the projects grid:
-
-html
-```<div class="project-card" data-category="blockchain">
-    <div class="project-image">
-        <img src="assets/your-project.jpg" alt="Project Name" />
-        <span class="project-number">05</span>
-    </div>
-    <div class="project-content">
-        <h3 class="project-title">Your Project</h3>
-        <p class="project-description">Description here</p>
-        <div class="project-tech">
-            <span class="tech-tag">Tech 1</span>
-            <span class="tech-tag">Tech 2</span>
-        </div>
-        <a href="#" class="project-link">View Project</a>
-    </div>
-</div>
+### 2. Start Local Development Server
+```bash
+npm run dev
 ```
-- 📱 Responsive Breakpoints
+Open [http://localhost:5173](http://localhost:5173) in your browser to view the application.
 
-- **Desktop**: 1400px max-width container
-- **Tablet**: 768px - 1399px
-- **Mobile**: < 768px
-
-
-- 📄 License
-This project is open source and available under the MIT License.
-📞 Contact
-- **Email**: nikitasaini0106@gmail.com
-
-- ****: linkedin.com/in/nikitasaini0106
-
-- **GitHub**: github.com/katarianikita2003
-
-- **Twitter/X**: @SainiNikita01
-
-- **Telegram**: @Saini_Nikita
-
-🙏 Acknowledgments
+### 3. Build for Production
+```bash
+npm run build
 ```
-Design inspired by minimalistic portfolio trends
-Icons from Material Design Icons
-Smooth scroll behavior using native CSS
-```
+Generates optimized and static output files inside the `dist/` directory, ready to deploy.
 
-Built with ❤️ by Nikita Saini
+---
+
+## Content Editing Instructions
+
+All content is decoupled from components. To customize the text, project list, or social profiles, edit only the content in the database file:
+
+👉 `src/data/portfolio.json`
+
+### Data Architecture Fields
+The database schema strictly adheres to these root fields:
+
+1.  **`profile`**:
+    *   `name`: Full display name.
+    *   `shortName`: First name used in the hero headline greeting.
+    *   `tagline`: Main hero hook line.
+    *   `role` & `specialization`: Header and footer descriptions.
+    *   `location`: City, Country text.
+    *   `yearsOfExperience`: Years count badge.
+    *   `bio`: Story block.
+    *   `avatarSvg`: Relative asset location of your profile picture (e.g. `/src/assets/avatar.png`).
+    *   `social`: Key-value pairs for `github`, `linkedin`, `instagram`, `email`, `phone`, `website`, `twitter`, `telegram`.
+    *   *Note: Empty strings for any social profile will be dynamically hidden in the Hero and Footer.*
+
+2.  **`skills.categories`**:
+    *   Grouped sets of skills showing capability titles and list items.
+
+3.  **`experience`**:
+    *   Timeline rows containing `company`, `role`, `period`, `location`, `summary`, and a list of `highlights` (the frontend renders the first 3).
+
+4.  **`projects`**:
+    *   List of creations containing details: `id`, `title`, `subtitle`, `description`, `stack`, `role`, `year`, `link`, `image`, `highlight`.
+    *   Setting `highlight: true` will pin the project to the top of the collection.
+    *   Leaving `link` empty will automatically hide the **Live Project** button.
+    *   If `image` is missing or fails to load, a dark overlay placeholder displays.
+
+5.  **`testimonials`**:
+    *   Client feedback: `id`, `quote`, `name`, `role`, `avatarColor`.
+
+### Replacing the Avatar Image
+To replace the avatar:
+1. Copy your new image into `src/assets/avatar.png` (or update the filename).
+2. Ensure `profile.avatarSvg` in `portfolio.json` matches the path.

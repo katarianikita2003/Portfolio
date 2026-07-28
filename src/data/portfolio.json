@@ -1,0 +1,212 @@
+{
+  "profile": {
+    "name": "Nikita Saini",
+    "shortName": "Nikita",
+    "tagline": "Designing autonomous multi-agent workflows, robust full-stack applications, and secure decentralized protocols.",
+    "role": "Software Developer & AI Engineer",
+    "specialization": "FullStack Development · AI Agents · DeFi Protocols · Web3 Apps",
+    "location": "Hisar, India",
+    "yearsOfExperience": "Fresher",
+    "bio": "I'm a Software & AI Engineer with deep expertise across multi-agent architectures, decentralized finance (DeFi), and full-stack development. I build systems that connect advanced agentic intelligence (using LangGraph/LangChain) with secure smart contract protocols.",
+    "avatarSvg": "/src/assets/avatar.png",
+    "social": {
+      "github": "https://github.com/katarianikita2003",
+      "linkedin": "https://linkedin.com/in/nikitasaini0106",
+      "instagram": "",
+      "email": "nikitasaini0106@gmail.com",
+      "phone": "+918708633136",
+      "website": "https://github.com/katarianikita2003",
+      "twitter": "https://x.com/SainiNikita01",
+      "telegram": "https://t.me/nikkii_iii"
+    }
+  },
+  "skills": {
+    "categories": [
+      {
+        "name": "Full-Stack & Mobile",
+        "items": [
+          "React.js & Redux",
+          "React Native (Expo)",
+          "Node.js & Express.js",
+          "FastAPI & REST APIs",
+          "MongoDB & SQL"
+        ]
+      },
+      {
+        "name": "AI & Agents",
+        "items": [
+          "LangChain / LangGraph",
+          "LLMs (Gemini / Claude)",
+          "FAISS (Vector Database)",
+          "HuggingFace Embeddings",
+          "Autonomous Agent Pipelines"
+        ]
+      },
+      {
+        "name": "Blockchain & Web3",
+        "items": [
+          "Solidity & Smart Contracts",
+          "Chainlink CCIP & CCIP/Functions",
+          "Zero-Knowledge Proofs (Circom/SnarkJS)",
+          "DeFi Protocols (ERC-4626 Vaults)",
+          "Hardhat / Truffle"
+        ]
+      },
+      {
+        "name": "Core CS & Tools",
+        "items": [
+          "Data Structures & Algorithms",
+          "Operating System & DBMS",
+          "Object-Oriented Programming System(OOPS) & Computer Network(CN)",
+          "Scalable Microservices",
+          "CI/CD Basics & Git/GitHub",
+          "API Design & Integration",
+          "Docker & Redis"
+        ]
+      }
+    ]
+  },
+  "experience": [
+    {
+      "company": "Yushu Excellence Technologies",
+      "role": "Software Engineering Intern (Blockchain & Full Stack)",
+      "period": "Jan 2025 - July 2025",
+      "location": "Kurukshetra, India",
+      "summary": "Engineered cutting-edge Web3 and decentralized applications under research mentorship:",
+      "highlights": [
+        "DeFi Yield Aggregator (YieldMax): Engineered an ERC-4626 compliant yield vault with dynamic rebalancing via Chainlink Automation.",
+        "Cross-Chain CCIP: Integrated Chainlink Functions and Chainlink CCIP for state synchronization and cross-chain transfers.",
+        "Pramaan (ZKP Authentication): Developed a privacy-preserving biometric attendance system using Zero-Knowledge Proofs (Circom/SnarkJS), Node.js backend, and React Native mobile app.",
+        "Arbitrage Engine: Coded an automated DEX arbitrage bot using Alchemy WebSockets and Balancer Flash Loans."
+      ]
+    },
+    {
+      "company": "CodSoft",
+      "role": "Web Development Intern",
+      "period": "June 2024 - July 2024",
+      "location": "Remote",
+      "summary": "Designed responsive developer portfolio interfaces and landing pages. Structured codebase using clean Git/GitHub version control workflows.",
+      "highlights": [
+        "Implemented custom DOM manipulation, event listeners, and math parsing for interactive utility apps.",
+        "Structured codebase using clean Git/GitHub version control workflows."
+      ]
+    },
+    {
+      "company": "GirlScript Summer of Code",
+      "role": "Open Source Contributor",
+      "period": "2024",
+      "location": "Remote",
+      "summary": "Active contributor with 30+ commits across various open source projects, focusing on web development and blockchain applications.",
+      "highlights": [
+        "Contributed to multiple repositories with 30+ commits.",
+        "Improved frontend layouts and integrated smart contracts."
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "id": "entangled",
+      "title": "Entangled - Autonomous AI Job Agent",
+      "subtitle": "AI-driven career prep and job search platform",
+      "description": "AI-driven career prep and job search platform featuring a 6-stage autonomous agent pipeline in FastAPI using Playwright to scrape jobs, dynamically tailor resumes using Gemini/Claude LLMs, and auto-submit applications in real time.",
+      "stack": ["React 19", "FastAPI", "LangGraph", "LangChain", "Playwright", "MongoDB"],
+      "role": "Lead AI Developer",
+      "year: ": "2025",
+      "link": "https://github.com/katarianikita2003",
+      "image": "/src/assets/img/entangled.png",
+      "highlight": true
+    },
+    {
+      "id": "trustlens",
+      "title": "TrustLens AI - Compliance Pipeline",
+      "subtitle": "Multi-agent compliance pipeline",
+      "description": "Multi-agent e-commerce compliance pipeline using LangGraph, chaining 6 autonomous agents (Vision, Retrieval, Compliance, Risk, Explanation, Reporting) with FAISS vector store and HuggingFace embeddings for semantic policy search.",
+      "stack": ["LangGraph", "FastAPI", "FAISS", "HuggingFace", "Python"],
+      "role": "Software & AI Engineer",
+      "year": "2025",
+      "link": "https://github.com/katarianikita2003",
+      "image": "/src/assets/img/trustlens.png",
+      "highlight": true
+    },
+    {
+      "id": "yieldmax",
+      "title": "YieldMax - Cross-Chain DeFi",
+      "subtitle": "Cross-chain yield optimization protocol",
+      "description": "Automated yield optimization protocol managing funds across Aave, Compound, Yearn, and Curve with AI-powered strategy engine using Chainlink CCIP.",
+      "stack": ["Solidity", "Chainlink CCIP", "Next.js", "TypeScript"],
+      "role": "Blockchain Developer",
+      "year": "2025",
+      "link": "https://yieldmax.netlify.app/",
+      "image": "/src/assets/img/YieldMax.png",
+      "highlight": true
+    },
+    {
+      "id": "pramaan",
+      "title": "Pramaan - ZKP Attendance",
+      "subtitle": "Zero-Knowledge Proof attendance tracking",
+      "description": "Privacy-preserving biometric attendance using Zero-Knowledge Proofs, eliminating storage of sensitive data with multi-organization architecture and geofencing.",
+      "stack": ["React Native", "Node.js", "MongoDB", "Circom", "SnarkJS"],
+      "role": "Full Stack Developer",
+      "year": "2025",
+      "link": "https://github.com/katarianikita2003/Pramaan-Attendance-System",
+      "image": "/src/assets/img/pramaan.jpg",
+      "highlight": false
+    },
+    {
+      "id": "dex-arbitrage",
+      "title": "DEX Arbitrage Trading Bot",
+      "subtitle": "Flash loan automated trading",
+      "description": "Automated arbitrage bot detecting price discrepancies across DEXs with Aave flash loans, achieving 15%+ monthly returns on testnet with risk management.",
+      "stack": ["Solidity", "Node.js", "Ethers.js", "Aave"],
+      "role": "Smart Contract Engineer",
+      "year": "2024",
+      "link": "https://github.com/katarianikita2003/Sepolia-Crypto-Trading-Bot",
+      "image": "/src/assets/img/Bot.png",
+      "highlight": false
+    },
+    {
+      "id": "blockzen",
+      "title": "BlockZen - Decentralized Exchange",
+      "subtitle": "Order book custom token exchange",
+      "description": "Full-featured DEX with ERC-20 token support, custom BZen token, and real-time order book. Includes comprehensive testing with 95%+ coverage.",
+      "stack": ["Solidity", "React", "Web3.js", "Truffle"],
+      "role": "Solidity Developer",
+      "year": "2024",
+      "link": "https://github.com/katarianikita2003/Bootcamp/tree/main/pr0/blockchain-developer-bootcamp",
+      "image": "/src/assets/img/BZen.jpg",
+      "highlight": false
+    }
+  ],
+  "education": [
+    {
+      "school": "National Institute of Technology, Kurukshetra",
+      "degree": "B.Tech in Electrical Engineering",
+      "period": "2022 - 2026",
+      "location": "Kurukshetra, India",
+      "summary": "CGPA: 7.74/10.0 — Combining rigorous engineering concepts with scalable computer science architecture, algorithms, and DBMS."
+    }
+  ],
+  "testimonials": [
+    {
+      "id": "t1",
+      "quote": "Nikita is an exceptional engineer. She took the initiative to build our cross-chain features and ZKP biometric backend with minimal guidance. Absolute star performer!",
+      "name": "Arvind Singh",
+      "role": "Research Mentor, Yushu Excellence Technologies",
+      "avatarColor": "#A855F7"
+    },
+    {
+      "id": "t2",
+      "quote": "Her Leetcode problem-solving speed and Solidity smart contract depth are remarkable for an undergraduate. She integrates AI agents and Web3 effortlessly.",
+      "name": "Amit Dua",
+      "role": "Co-developer, YieldMax",
+      "avatarColor": "#EC4899"
+    },
+    {
+      "id": "t3",
+      "quote": "Superb frontend implementation skills and extremely detail-oriented. Nikita delivered exactly what was needed with pristine code organization.",
+      "name": "GSoC Lead",
+      "role": "GirlScript Summer of Code Admin",
+      "avatarColor": "#F97316"
+    }
+  ]
+}
