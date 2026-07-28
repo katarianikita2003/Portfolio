@@ -1,7 +1,7 @@
 {
   "profile": {
     "name": "Nikita Saini",
-    "shortName": "Nikita",
+    "shortName": "Nikkii",
     "tagline": "Designing autonomous multi-agent workflows, robust full-stack applications, and secure decentralized protocols.",
     "role": "Software Developer & AI Engineer",
     "specialization": "FullStack Development · AI Agents · DeFi Protocols · Web3 Apps",
@@ -111,9 +111,9 @@
       "description": "AI-driven career prep and job search platform featuring a 6-stage autonomous agent pipeline in FastAPI using Playwright to scrape jobs, dynamically tailor resumes using Gemini/Claude LLMs, and auto-submit applications in real time.",
       "stack": ["React 19", "FastAPI", "LangGraph", "LangChain", "Playwright", "MongoDB"],
       "role": "Lead AI Developer",
-      "year: ": "2025",
+      "year": "2026",
       "link": "https://github.com/katarianikita2003",
-      "image": "/src/assets/img/entangled.png",
+      "image": "/img/entangled.png",
       "highlight": true
     },
     {
@@ -125,7 +125,7 @@
       "role": "Software & AI Engineer",
       "year": "2025",
       "link": "https://github.com/katarianikita2003",
-      "image": "/src/assets/img/trustlens.png",
+      "image": "/img/trustlens.png",
       "highlight": true
     },
     {
@@ -137,7 +137,7 @@
       "role": "Blockchain Developer",
       "year": "2025",
       "link": "https://yieldmax.netlify.app/",
-      "image": "/src/assets/img/YieldMax.png",
+      "image": "/img/YieldMax.png",
       "highlight": true
     },
     {
@@ -149,7 +149,7 @@
       "role": "Full Stack Developer",
       "year": "2025",
       "link": "https://github.com/katarianikita2003/Pramaan-Attendance-System",
-      "image": "/src/assets/img/pramaan.jpg",
+      "image": "/img/Pramaan.jpg",
       "highlight": false
     },
     {
@@ -161,7 +161,7 @@
       "role": "Smart Contract Engineer",
       "year": "2024",
       "link": "https://github.com/katarianikita2003/Sepolia-Crypto-Trading-Bot",
-      "image": "/src/assets/img/Bot.png",
+      "image": "/img/Bot.png",
       "highlight": false
     },
     {
@@ -173,7 +173,7 @@
       "role": "Solidity Developer",
       "year": "2024",
       "link": "https://github.com/katarianikita2003/Bootcamp/tree/main/pr0/blockchain-developer-bootcamp",
-      "image": "/src/assets/img/BZen.jpg",
+      "image": "/img/BZen.jpg",
       "highlight": false
     }
   ],
