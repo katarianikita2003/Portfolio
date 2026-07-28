@@ -52,7 +52,7 @@ export const ServicesSection: React.FC = () => {
         {/* Section Header */}
         <div className="mb-16">
           <span className="text-xs font-bold tracking-widest text-[#EC4899] uppercase block mb-3 font-kanit">
-            03 / CAPABILITIES
+            04 / CAPABILITIES
           </span>
           <h2 className="chrome-heading text-4xl md:text-5xl font-extrabold tracking-tight uppercase leading-tight font-kanit">
             SERVICES & EXPERTISE

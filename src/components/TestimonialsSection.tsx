@@ -20,7 +20,7 @@ export const TestimonialsSection: React.FC<TestimonialsSectionProps> = ({ testim
       <div className="max-w-7xl mx-auto px-6 mb-16">
         <div className="text-center">
           <span className="text-xs font-bold tracking-widest text-[#EC4899] uppercase block mb-3 font-kanit">
-            05 / RECOMMENDATIONS
+            06 / RECOMMENDATIONS
           </span>
           <h2 className="chrome-heading text-4xl md:text-5xl font-extrabold tracking-tight uppercase leading-tight font-kanit">
             CLIENTS & COLLABORATORS

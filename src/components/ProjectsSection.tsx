@@ -24,7 +24,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ projects }) =>
         {/* Section Header */}
         <div className="mb-20 text-center">
           <span className="text-xs font-bold tracking-widest text-[#EC4899] uppercase block mb-3 font-kanit">
-            04 / WORKS
+            05 / WORKS
           </span>
           <h2 className="chrome-heading text-4xl md:text-5xl font-extrabold tracking-tight uppercase leading-tight font-kanit">
             SELECTED PROJECTS
