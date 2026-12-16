@@ -1,56 +1,63 @@
+/** Content schema for src/data/portfolio.json. Components never hard-code copy. */
+
 export interface Socials {
   github?: string;
-  instagram?: string;
   linkedin?: string;
-  email?: string;
-  phone?: string;
-  website?: string;
   twitter?: string;
-  telegram?: string;
+  email?: string;
 }
 
 export interface Profile {
   name: string;
-  shortName: string;
-  tagline: string;
+  firstName: string;
   role: string;
-  specialization: string;
+  headline: string;
+  intro: string;
+  current: { company: string; url: string; title: string };
   location: string;
-  yearsOfExperience: string;
-  bio: string;
-  avatarSvg: string;
+  timezone: string;
+  availability: string;
+  about: string[];
+  site: string;
   social: Socials;
 }
 
-export interface SkillCategory {
-  name: string;
-  items: string[];
+export interface Stat {
+  value: string;
+  label: string;
 }
 
-export interface Skills {
-  categories: SkillCategory[];
+export type SkillIcon = 'brain' | 'layers' | 'chart' | 'blocks' | 'terminal';
+
+export interface SkillGroup {
+  name: string;
+  icon: SkillIcon;
+  items: string[];
 }
 
 export interface ExperienceItem {
   company: string;
+  url?: string;
   role: string;
   period: string;
   location: string;
+  current?: boolean;
   summary: string;
   highlights: string[];
+  stack: string[];
 }
 
 export interface ProjectItem {
   id: string;
   title: string;
-  subtitle: string;
+  tagline: string;
   description: string;
+  metrics: string[];
   stack: string[];
-  role: string;
   year: string;
-  link: string;
   image: string;
-  highlight: boolean;
+  links: { live?: string; code?: string };
+  featured: boolean;
 }
 
 export interface EducationItem {
@@ -58,22 +65,14 @@ export interface EducationItem {
   degree: string;
   period: string;
   location: string;
-  summary: string;
-}
-
-export interface TestimonialItem {
-  id: string;
-  quote: string;
-  name: string;
-  role: string;
-  avatarColor: string;
+  detail: string;
 }
 
 export interface PortfolioData {
   profile: Profile;
-  skills: Skills;
+  stats: Stat[];
+  skills: SkillGroup[];
   experience: ExperienceItem[];
   projects: ProjectItem[];
   education: EducationItem[];
-  testimonials: TestimonialItem[];
 }
