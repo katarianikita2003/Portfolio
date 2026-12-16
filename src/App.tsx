@@ -1,50 +1,33 @@
+import { useState } from 'react';
 import usePortfolio from './hooks/usePortfolio';
 import Navbar from './components/Navbar';
 import HeroSection from './components/HeroSection';
 import AboutSection from './components/AboutSection';
 import ExperienceSection from './components/ExperienceSection';
-import EducationSection from './components/EducationSection';
-import ServicesSection from './components/ServicesSection';
 import ProjectsSection from './components/ProjectsSection';
-import TestimonialsSection from './components/TestimonialsSection';
+import EducationSection from './components/EducationSection';
 import Footer from './components/Footer';
+import CommandPalette from './components/CommandPalette';
 
-function App() {
-  const { profile, experience, education, projects, testimonials } = usePortfolio();
+export default function App() {
+  const { profile, stats, skills, experience, projects, education } = usePortfolio();
+  const [paletteOpen, setPaletteOpen] = useState(false);
 
   return (
-    <div className="bg-darkBg min-h-screen text-gray-300 font-kanit antialiased selection:bg-accentPurple/30 selection:text-white">
-      {/* Navbar */}
-      <Navbar name={profile.name} />
-
-      {/* Sections in Order */}
-      <main>
-        {/* HERO */}
-        <HeroSection profile={profile} />
-
-        {/* ABOUT */}
-        <AboutSection profile={profile} />
-
-        {/* EXPERIENCE */}
+    <div className="noise min-h-screen">
+      <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[80] focus:rounded-md focus:bg-zinc-100 focus:px-3 focus:py-2 focus:text-ink-950">
+        Skip to content
+      </a>
+      <Navbar onOpenPalette={() => setPaletteOpen(true)} />
+      <main id="main">
+        <HeroSection profile={profile} stats={stats} />
+        <AboutSection profile={profile} skills={skills} />
         <ExperienceSection experience={experience} />
-
-        {/* EDUCATION */}
+        <ProjectsSection projects={projects} github={profile.social.github} />
         <EducationSection education={education} />
-
-        {/* SERVICES */}
-        <ServicesSection />
-
-        {/* PROJECTS */}
-        <ProjectsSection projects={projects} />
-
-        {/* TESTIMONIALS */}
-        <TestimonialsSection testimonials={testimonials} />
       </main>
-
-      {/* FOOTER */}
       <Footer profile={profile} />
+      <CommandPalette open={paletteOpen} setOpen={setPaletteOpen} profile={profile} projects={projects} />
     </div>
   );
 }
-
-export default App;
