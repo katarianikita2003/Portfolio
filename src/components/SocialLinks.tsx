@@ -1,66 +1,35 @@
-import React from 'react';
-import { Github, Linkedin, Instagram, Mail, Phone, Globe, Twitter, Send } from 'lucide-react';
+import { Github, Linkedin, Mail, Twitter } from 'lucide-react';
 import type { Socials } from '../types/portfolio';
 
-interface SocialLinksProps {
-  socials: Socials;
-  className?: string;
-  pillStyle?: boolean;
-}
+const ITEMS = [
+  { key: 'github', label: 'GitHub', Icon: Github },
+  { key: 'linkedin', label: 'LinkedIn', Icon: Linkedin },
+  { key: 'twitter', label: 'X (Twitter)', Icon: Twitter },
+  { key: 'email', label: 'Email', Icon: Mail },
+] as const;
 
-export const SocialLinks: React.FC<SocialLinksProps> = ({ socials, className = '', pillStyle = false }) => {
-  const links = [
-    { key: 'github', url: socials.github, icon: Github, label: 'GitHub' },
-    { key: 'linkedin', url: socials.linkedin, icon: Linkedin, label: 'LinkedIn' },
-    { key: 'twitter', url: socials.twitter, icon: Twitter, label: 'Twitter' },
-    { key: 'telegram', url: socials.telegram, icon: Send, label: 'Telegram' },
-    { key: 'instagram', url: socials.instagram, icon: Instagram, label: 'Instagram' },
-    { key: 'email', url: socials.email ? `mailto:${socials.email}` : undefined, icon: Mail, label: 'Email' },
-    { key: 'phone', url: socials.phone ? `tel:${socials.phone}` : undefined, icon: Phone, label: 'Phone' },
-    { key: 'website', url: socials.website, icon: Globe, label: 'Website' },
-  ];
-
-  // Filter out empty URLs
-  const activeLinks = links.filter((link) => link.url && link.url.trim() !== '');
-
-  if (activeLinks.length === 0) return null;
-
+/** Icon row; any empty social is skipped automatically. */
+export default function SocialLinks({ social, className = '' }: { social: Socials; className?: string }) {
   return (
-    <div className={`flex flex-wrap gap-3 items-center ${className}`}>
-      {activeLinks.map((link) => {
-        const IconComponent = link.icon;
-        
-        if (pillStyle) {
-          return (
-            <a
-              key={link.key}
-              href={link.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-2 px-4 py-2 rounded-full border border-borderGray bg-cardBg/50 hover:bg-cardBg hover:border-accentPurple/50 hover:text-accentPurple text-gray-300 transition-all duration-300 text-sm font-medium"
-              title={link.label}
-            >
-              <IconComponent size={16} />
-              <span>{link.label}</span>
-            </a>
-          );
-        }
-
+    <ul className={`flex items-center gap-1 ${className}`}>
+      {ITEMS.map(({ key, label, Icon }) => {
+        const value = social[key];
+        if (!value) return null;
+        const href = key === 'email' ? `mailto:${value}` : value;
         return (
-          <a
-            key={link.key}
-            href={link.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="p-2.5 rounded-full border border-borderGray bg-cardBg/30 text-gray-400 hover:text-white hover:border-gray-500 transition-all duration-300"
-            title={link.label}
-          >
-            <IconComponent size={18} />
-          </a>
+          <li key={key}>
+            <a
+              href={href}
+              aria-label={label}
+              title={label}
+              {...(key === 'email' ? {} : { target: '_blank', rel: 'noopener noreferrer' })}
+              className="grid h-9 w-9 place-items-center rounded-full text-zinc-400 transition hover:bg-white/[0.06] hover:text-zinc-100"
+            >
+              <Icon size={17} strokeWidth={1.75} />
+            </a>
+          </li>
         );
       })}
-    </div>
+    </ul>
   );
-};
-
-export default SocialLinks;
+}

@@ -1,131 +1,99 @@
-import React, { useState, useEffect } from 'react';
-import { Menu, X } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { Command, Menu, X } from 'lucide-react';
 
-interface NavbarProps {
-  name: string;
-}
+export const NAV = [
+  { id: 'about', label: 'About' },
+  { id: 'experience', label: 'Experience' },
+  { id: 'work', label: 'Work' },
+  { id: 'contact', label: 'Contact' },
+];
 
-export const Navbar: React.FC<NavbarProps> = ({ name }) => {
-  const [isOpen, setIsOpen] = useState(false);
+/** Sticky header with scroll-spy and a mobile sheet. */
+export default function Navbar({ onOpenPalette }: { onOpenPalette: () => void }) {
   const [scrolled, setScrolled] = useState(false);
-  const [activeSection, setActiveSection] = useState('home');
-
-  const navItems = [
-    { label: 'HOME', id: 'home' },
-    { label: 'ABOUT', id: 'about' },
-    { label: 'SKILLS', id: 'skills' },
-    { label: 'PROJECTS', id: 'projects' },
-    { label: 'CONTACT', id: 'contact' },
-  ];
+  const [active, setActive] = useState('');
+  const [open, setOpen] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 20);
+    const onScroll = () => setScrolled(window.scrollY > 12);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
 
-      // Simple scroll spy logic
-      const scrollPosition = window.scrollY + 100;
-      for (const item of navItems) {
-        const el = document.getElementById(item.id);
-        if (el) {
-          const top = el.offsetTop;
-          const height = el.offsetHeight;
-          if (scrollPosition >= top && scrollPosition < top + height) {
-            setActiveSection(item.id);
-          }
-        }
-      }
+    const observer = new IntersectionObserver(
+      (entries) => entries.forEach((e) => e.isIntersecting && setActive(e.target.id)),
+      { rootMargin: '-45% 0px -50% 0px' },
+    );
+    NAV.forEach(({ id }) => {
+      const el = document.getElementById(id);
+      if (el) observer.observe(el);
+    });
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      observer.disconnect();
     };
-
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, id: string) => {
-    e.preventDefault();
-    setIsOpen(false);
-    const element = document.getElementById(id);
-    if (element) {
-      const offset = 80;
-      const bodyRect = document.body.getBoundingClientRect().top;
-      const elementRect = element.getBoundingClientRect().top;
-      const elementPosition = elementRect - bodyRect;
-      const offsetPosition = elementPosition - offset;
-
-      window.scrollTo({
-        top: offsetPosition,
-        behavior: 'smooth',
-      });
-      setActiveSection(id);
-    }
-  };
+  const isMac = typeof navigator !== 'undefined' && /Mac|iPhone|iPad/.test(navigator.platform);
 
   return (
-    <nav
-      className={`fixed top-0 left-0 w-full z-50 transition-all duration-300 ${
-        scrolled
-          ? 'bg-[#0C0C0C]/80 backdrop-blur-md border-b border-borderGray py-4'
-          : 'bg-transparent py-6'
+    <header
+      className={`fixed inset-x-0 top-0 z-50 transition duration-300 ${
+        scrolled || open ? 'border-b border-white/[0.06] bg-ink-950/75 backdrop-blur-xl' : 'border-b border-transparent'
       }`}
     >
-      <div className="max-w-7xl mx-auto px-6 flex items-center justify-between">
-        {/* Logo */}
-        <a
-          href="#home"
-          onClick={(e) => handleNavClick(e, 'home')}
-          className="text-xl font-bold tracking-wider font-kanit bg-gradient-to-r from-gray-200 to-gray-400 bg-clip-text text-transparent hover:from-white hover:to-white transition-colors duration-300"
-        >
-          {name.toUpperCase()}
+      <nav aria-label="Primary" className="container-x flex h-16 items-center justify-between">
+        <a href="#top" className="font-mono text-sm font-medium text-zinc-100">
+          nikita<span className="text-violet-400">.</span>saini
         </a>
 
-        {/* Desktop Menu */}
-        <div className="hidden md:flex items-center gap-8">
-          {navItems.map((item) => (
-            <a
-              key={item.id}
-              href={`#${item.id}`}
-              onClick={(e) => handleNavClick(e, item.id)}
-              className={`text-xs tracking-widest font-semibold hover:text-white transition-colors duration-300 ${
-                activeSection === item.id ? 'text-[#EC4899]' : 'text-gray-400'
-              }`}
-            >
-              {item.label}
-            </a>
+        <ul className="hidden items-center gap-1 md:flex">
+          {NAV.map(({ id, label }) => (
+            <li key={id}>
+              <a
+                href={`#${id}`}
+                aria-current={active === id ? 'true' : undefined}
+                className={`rounded-full px-3.5 py-1.5 text-sm transition ${
+                  active === id ? 'bg-white/[0.06] text-zinc-100' : 'text-zinc-400 hover:text-zinc-100'
+                }`}
+              >
+                {label}
+              </a>
+            </li>
           ))}
+        </ul>
+
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={onOpenPalette}
+            aria-label="Open command menu"
+            className="hidden items-center gap-1.5 rounded-full border border-white/10 px-3 py-1.5 font-mono text-xs text-zinc-400 transition hover:border-white/25 hover:text-zinc-200 sm:flex"
+          >
+            <Command size={12} /> {isMac ? '⌘' : 'Ctrl'} K
+          </button>
+          <button
+            type="button"
+            className="grid h-9 w-9 place-items-center rounded-full text-zinc-300 md:hidden"
+            aria-label={open ? 'Close menu' : 'Open menu'}
+            aria-expanded={open}
+            onClick={() => setOpen((v) => !v)}
+          >
+            {open ? <X size={18} /> : <Menu size={18} />}
+          </button>
         </div>
+      </nav>
 
-        {/* Mobile Menu Button */}
-        <button
-          onClick={() => setIsOpen(!isOpen)}
-          className="md:hidden p-2 text-gray-400 hover:text-white focus:outline-none"
-          aria-label="Toggle menu"
-        >
-          {isOpen ? <X size={24} /> : <Menu size={24} />}
-        </button>
-      </div>
-
-      {/* Mobile Menu Dropdown */}
-      <div
-        className={`md:hidden absolute top-full left-0 w-full bg-[#0C0C0C]/95 backdrop-blur-lg border-b border-borderGray overflow-hidden transition-all duration-300 ease-in-out ${
-          isOpen ? 'max-h-screen opacity-100 py-6' : 'max-h-0 opacity-0 py-0'
-        }`}
-      >
-        <div className="flex flex-col items-center gap-6 px-6">
-          {navItems.map((item) => (
-            <a
-              key={item.id}
-              href={`#${item.id}`}
-              onClick={(e) => handleNavClick(e, item.id)}
-              className={`text-sm tracking-widest font-semibold hover:text-white transition-colors duration-300 ${
-                activeSection === item.id ? 'text-[#EC4899]' : 'text-gray-400'
-              }`}
-            >
-              {item.label}
-            </a>
+      {open && (
+        <ul className="container-x flex flex-col gap-1 pb-5 md:hidden">
+          {NAV.map(({ id, label }) => (
+            <li key={id}>
+              <a href={`#${id}`} onClick={() => setOpen(false)} className="block rounded-lg px-3 py-2.5 text-zinc-200 hover:bg-white/[0.05]">
+                {label}
+              </a>
+            </li>
           ))}
-        </div>
-      </div>
-    </nav>
+        </ul>
+      )}
+    </header>
   );
-};
-
-export default Navbar;
+}

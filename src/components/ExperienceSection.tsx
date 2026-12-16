@@ -1,106 +1,55 @@
-import React from 'react';
-import { motion } from 'framer-motion';
+import { ArrowUpRight } from 'lucide-react';
 import type { ExperienceItem } from '../types/portfolio';
+import { Reveal, Section } from './ui';
 
-interface ExperienceSectionProps {
-  experience: ExperienceItem[];
-}
-
-export const ExperienceSection: React.FC<ExperienceSectionProps> = ({ experience }) => {
+export default function ExperienceSection({ experience }: { experience: ExperienceItem[] }) {
   return (
-    <section
-      id="experience"
-      className="w-full py-24 bg-darkBg text-gray-300 border-t border-borderGray scroll-mt-20"
-    >
-      <div className="max-w-5xl mx-auto px-6">
-        
-        {/* Section Header */}
-        <div className="mb-16">
-          <span className="text-xs font-bold tracking-widest text-[#EC4899] uppercase block mb-3 font-kanit">
-            02 / EXPERIENCE
-          </span>
-          <h2 className="chrome-heading text-4xl md:text-5xl font-extrabold tracking-tight uppercase leading-tight font-kanit">
-            PROFESSIONAL JOURNEY
-          </h2>
-        </div>
+    <Section id="experience" index="02" eyebrow="Experience" title="Where I've shipped.">
+      <ol className="relative">
+        {experience.map((job, i) => (
+          <li key={job.company + job.period} className="group relative grid gap-3 border-t border-white/[0.07] py-8 md:grid-cols-[13rem_1fr] md:gap-10">
+            <Reveal delay={i * 0.04}>
+              <p className="font-mono text-xs text-zinc-500">{job.period}</p>
+              <p className="mt-1 text-xs text-zinc-600">{job.location}</p>
+              {job.current && (
+                <span className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-emerald-400/10 px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider text-emerald-300">
+                  Current
+                </span>
+              )}
+            </Reveal>
 
-        {/* Experience Timeline Rows */}
-        <div className="space-y-12">
-          {experience.map((item, index) => {
-            // Format number as 01, 02, etc.
-            const rowNumber = String(index + 1).padStart(2, '0');
-
-            return (
-              <motion.div
-                key={`${item.company}-${item.role}`}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: '-100px' }}
-                transition={{ duration: 0.5, delay: index * 0.1 }}
-                className="group relative pb-12 border-b border-borderGray last:border-b-0"
-              >
-                <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
-                  
-                  {/* Big Number Column */}
-                  <div className="md:col-span-2">
-                    <span className="font-kanit font-extrabold text-5xl md:text-6xl text-[#2C2C2C] group-hover:text-accentPurple/40 transition-colors duration-300 block">
-                      {rowNumber}
-                    </span>
-                  </div>
-
-                  {/* Company / Role & Period Column */}
-                  <div className="md:col-span-10 space-y-4">
-                    <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-                      <div>
-                        <h3 className="text-xl md:text-2xl font-bold font-kanit text-white tracking-wide">
-                          {item.role}
-                        </h3>
-                        <span className="text-[#EC4899] font-medium font-kanit tracking-wide">
-                          {item.company}
-                        </span>
-                      </div>
-                      
-                      {/* Monospace Period Pill */}
-                      <div>
-                        <span className="inline-block px-3 py-1 text-xs font-semibold tracking-wider font-mono rounded-full border border-borderGray bg-cardBg text-gray-400">
-                          {item.period}
-                        </span>
-                      </div>
-                    </div>
-
-                    <p className="text-sm text-gray-500 font-kanit">
-                      {item.location}
-                    </p>
-
-                    <p className="text-gray-400 font-kanit text-base leading-relaxed">
-                      {item.summary}
-                    </p>
-
-                    {/* First 3 Highlights */}
-                    {item.highlights && item.highlights.length > 0 && (
-                      <ul className="mt-4 space-y-2 list-none">
-                        {item.highlights.slice(0, 3).map((highlight, idx) => (
-                          <li
-                            key={idx}
-                            className="flex items-start text-sm text-gray-400 leading-relaxed font-kanit"
-                          >
-                            <span className="text-[#A855F7] mr-2.5 mt-1.5 flex-shrink-0 w-1.5 h-1.5 rounded-full bg-accentPurple" />
-                            <span>{highlight}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    )}
-                  </div>
-
-                </div>
-              </motion.div>
-            );
-          })}
-        </div>
-
-      </div>
-    </section>
+            <Reveal delay={i * 0.04 + 0.05}>
+              <h3 className="text-lg font-medium text-zinc-100">
+                {job.role}{' '}
+                <span className="text-zinc-500">·</span>{' '}
+                {job.url ? (
+                  <a href={job.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-0.5 text-violet-300 hover:text-violet-200">
+                    {job.company}
+                    <ArrowUpRight size={14} />
+                  </a>
+                ) : (
+                  <span className="text-zinc-300">{job.company}</span>
+                )}
+              </h3>
+              <p className="mt-2 max-w-2xl text-[15px] text-zinc-400">{job.summary}</p>
+              <ul className="mt-4 max-w-2xl space-y-2">
+                {job.highlights.map((h) => (
+                  <li key={h} className="relative pl-5 text-[15px] leading-relaxed text-zinc-400 before:absolute before:left-0 before:top-[0.7em] before:h-px before:w-2.5 before:bg-violet-400/60">
+                    {h}
+                  </li>
+                ))}
+              </ul>
+              <ul className="mt-5 flex flex-wrap gap-1.5">
+                {job.stack.map((s) => (
+                  <li key={s} className="chip">
+                    {s}
+                  </li>
+                ))}
+              </ul>
+            </Reveal>
+          </li>
+        ))}
+      </ol>
+    </Section>
   );
-};
-
-export default ExperienceSection;
+}

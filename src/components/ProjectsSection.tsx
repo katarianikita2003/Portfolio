@@ -1,53 +1,50 @@
-import React from 'react';
+import { ArrowUpRight } from 'lucide-react';
 import type { ProjectItem } from '../types/portfolio';
-import ProjectCard from './ProjectCard';
+import ProjectCard, { FeaturedProject } from './ProjectCard';
+import { Reveal, Section } from './ui';
 
-interface ProjectsSectionProps {
-  projects: ProjectItem[];
-}
-
-export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ projects }) => {
-  // Sort projects: Highlighted first, then order remains or by year descending
-  const sortedProjects = [...projects].sort((a, b) => {
-    if (a.highlight && !b.highlight) return -1;
-    if (!a.highlight && b.highlight) return 1;
-    return 0; // maintain original ordering otherwise
-  });
+export default function ProjectsSection({ projects, github }: { projects: ProjectItem[]; github?: string }) {
+  const featured = projects.filter((p) => p.featured);
+  const rest = projects.filter((p) => !p.featured);
 
   return (
-    <section
-      id="projects"
-      className="w-full py-24 bg-darkBg text-gray-300 border-t border-borderGray scroll-mt-20"
+    <Section
+      id="work"
+      index="03"
+      eyebrow="Selected work"
+      title="Things I've built."
+      aside={
+        github && (
+          <a href={github} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-sm text-zinc-400 hover:text-zinc-100">
+            All repositories <ArrowUpRight size={14} />
+          </a>
+        )
+      }
     >
-      <div className="max-w-6xl mx-auto px-6">
-        
-        {/* Section Header */}
-        <div className="mb-20 text-center">
-          <span className="text-xs font-bold tracking-widest text-[#EC4899] uppercase block mb-3 font-kanit">
-            05 / WORKS
-          </span>
-          <h2 className="chrome-heading text-4xl md:text-5xl font-extrabold tracking-tight uppercase leading-tight font-kanit">
-            SELECTED PROJECTS
-          </h2>
-          <p className="text-gray-500 font-kanit mt-4 max-w-xl mx-auto text-sm md:text-base">
-            A curated list of my work spanning autonomous AI multi-agent systems, secure blockchain smart contracts, and full-stack solutions.
-          </p>
-        </div>
-
-        {/* Stacked Sticky Cards Container */}
-        <div className="relative pb-24">
-          {sortedProjects.map((project, index) => (
-            <ProjectCard
-              key={project.id}
-              project={project}
-              index={index}
-            />
-          ))}
-        </div>
-
+      <div className="space-y-5">
+        {featured.map((p, i) => (
+          <Reveal key={p.id}>
+            <FeaturedProject project={p} flip={i % 2 === 1} />
+          </Reveal>
+        ))}
       </div>
-    </section>
-  );
-};
 
-export default ProjectsSection;
+      {rest.length > 0 && (
+        <>
+          <Reveal>
+            <h3 className="mb-5 mt-16 font-mono text-xs uppercase tracking-[0.18em] text-zinc-500">More projects</h3>
+          </Reveal>
+          <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {rest.map((p, i) => (
+              <li key={p.id}>
+                <Reveal delay={(i % 3) * 0.05} className="h-full">
+                  <ProjectCard project={p} />
+                </Reveal>
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
+    </Section>
+  );
+}

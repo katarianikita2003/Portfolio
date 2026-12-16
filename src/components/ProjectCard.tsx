@@ -1,116 +1,117 @@
-import React, { useState } from 'react';
-import { ExternalLink } from 'lucide-react';
+import { useState } from 'react';
+import { ArrowUpRight, Github } from 'lucide-react';
 import type { ProjectItem } from '../types/portfolio';
 
-interface ProjectCardProps {
-  project: ProjectItem;
-  index: number;
-}
-
-export const ProjectCard: React.FC<ProjectCardProps> = ({ project, index }) => {
-  const [imageError, setImageError] = useState(false);
-  const cardNumber = String(index + 1).padStart(2, '0');
-
-  // Handle image load error or empty image path
-  const hasImage = project.image && project.image.trim() !== '' && !imageError;
-
+/** Deterministic generated cover for projects without a screenshot (or if the image fails). */
+function Cover({ project }: { project: ProjectItem }) {
+  const [failed, setFailed] = useState(false);
+  if (project.image && !failed) {
+    return (
+      <img
+        src={project.image}
+        alt={`${project.title} screenshot`}
+        loading="lazy"
+        decoding="async"
+        onError={() => setFailed(true)}
+        className="h-full w-full object-cover object-top transition duration-700 group-hover:scale-[1.03]"
+      />
+    );
+  }
   return (
-    <div
-      className="sticky top-28 w-full max-w-4xl mx-auto bg-[#161616] border border-borderGray rounded-3xl overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.5)] transition-all duration-300 hover:border-gray-500 mb-16"
-      style={{
-        // Add dynamic top offset so stacked cards stack offset by 15px per card
-        top: `calc(7rem + ${index * 20}px)`,
-      }}
-    >
-      <div className="grid grid-cols-1 md:grid-cols-12">
-        {/* Project Image / Placeholder (Left/Top side) */}
-        <div className="md:col-span-6 relative aspect-video md:aspect-auto md:h-full min-h-[220px] bg-[#1a1a1a] overflow-hidden group">
-          {hasImage ? (
-            <img
-              src={project.image}
-              alt={project.title}
-              onError={() => setImageError(true)}
-              className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-            />
-          ) : (
-            // Beautiful dark placeholder with overlay gradient and project title
-            <div className="absolute inset-0 bg-gradient-to-tr from-[#161616] via-[#241a30] to-[#161616] flex flex-col justify-center items-center p-6 text-center">
-              <span className="text-4xl mb-3 opacity-40">🤖</span>
-              <h4 className="text-lg font-bold font-kanit text-gray-500 uppercase tracking-widest px-4">
-                {project.title}
-              </h4>
-              <div className="absolute top-4 left-4 text-xs font-mono text-gray-600">
-                NO WORK IMAGE
-              </div>
-            </div>
-          )}
-          
-          {/* Highlight Badge */}
-          {project.highlight && (
-            <div className="absolute top-4 right-4 px-3 py-1 rounded-full text-xs font-bold font-kanit bg-gradient-to-r from-accentPurple via-accentMagenta to-accentOrange text-white shadow-lg">
-              FEATURED
-            </div>
-          )}
-        </div>
-
-        {/* Project Content (Right/Bottom side) */}
-        <div className="md:col-span-6 p-8 md:p-10 flex flex-col justify-between space-y-6 relative">
-          {/* Large Project Number in Background */}
-          <div className="absolute top-4 right-8 font-kanit font-extrabold text-7xl text-[#222] select-none pointer-events-none opacity-20">
-            {cardNumber}
-          </div>
-
-          <div className="space-y-4">
-            <span className="text-xs font-semibold font-mono tracking-widest text-[#F97316]">
-              {project.role}
-            </span>
-            <h3 className="text-2xl md:text-3xl font-extrabold font-kanit text-white tracking-wide leading-tight">
-              {project.title}
-            </h3>
-            <p className="text-sm text-gray-400 font-medium italic font-kanit">
-              {project.subtitle}
-            </p>
-            <p className="text-gray-400 font-kanit text-sm leading-relaxed">
-              {project.description}
-            </p>
-          </div>
-
-          <div className="space-y-6">
-            {/* Tech Tags */}
-            <div className="flex flex-wrap gap-2">
-              {project.stack.map((tag) => (
-                <span
-                  key={tag}
-                  className="px-2.5 py-1 text-xs font-medium font-mono rounded bg-cardBg border border-borderGray text-gray-300"
-                >
-                  {tag}
-                </span>
-              ))}
-            </div>
-
-            {/* Buttons (Hidden when links are empty) */}
-            <div className="flex items-center gap-4 pt-2">
-              {project.link && project.link.trim() !== '' && (
-                <a
-                  href={project.link}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-accentPurple via-accentMagenta to-accentOrange text-white text-xs font-bold tracking-wider uppercase hover:shadow-[0_0_20px_rgba(236,72,153,0.3)] transition-all duration-300 hover:scale-105 active:scale-95"
-                >
-                  <span>Live Project</span>
-                  <ExternalLink size={12} />
-                </a>
-              )}
-              
-              <span className="text-xs font-mono text-gray-600 ml-auto">
-                {project.year}
-              </span>
-            </div>
-          </div>
-        </div>
+    <div className="relative h-full w-full overflow-hidden bg-ink-800">
+      <div className="bg-grid absolute inset-0 opacity-80" />
+      <div className="absolute -right-10 -top-10 h-48 w-48 rounded-full bg-violet-500/25 blur-3xl" />
+      <div className="relative flex h-full flex-col justify-end p-6">
+        <span className="font-mono text-xs text-violet-300/80">{project.tagline}</span>
+        <span className="mt-1 text-2xl font-semibold tracking-tight text-zinc-100">{project.title}</span>
       </div>
     </div>
   );
-};
+}
 
-export default ProjectCard;
+function Links({ project }: { project: ProjectItem }) {
+  const { live, code } = project.links;
+  return (
+    <div className="flex items-center gap-4 text-sm">
+      {live && (
+        <a href={live} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-zinc-100 hover:text-violet-300">
+          Live <ArrowUpRight size={14} />
+        </a>
+      )}
+      {code && (
+        <a href={code} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-zinc-400 hover:text-zinc-100">
+          <Github size={14} /> Code
+        </a>
+      )}
+      {!live && !code && <span className="font-mono text-xs text-zinc-600">Private repository</span>}
+    </div>
+  );
+}
+
+/** Large case-study card for featured work. */
+export function FeaturedProject({ project, flip }: { project: ProjectItem; flip: boolean }) {
+  return (
+    <article className="card group grid overflow-hidden transition hover:border-white/15 lg:grid-cols-2">
+      <div className={`aspect-[16/10] overflow-hidden border-white/[0.06] lg:aspect-auto lg:min-h-[340px] ${flip ? 'lg:order-2 lg:border-l' : 'lg:border-r'} border-b lg:border-b-0`}>
+        <Cover project={project} />
+      </div>
+      <div className="flex flex-col p-6 sm:p-8">
+        <p className="flex items-center justify-between font-mono text-xs text-zinc-500">
+          <span className="text-violet-300/80">{project.tagline}</span>
+          <span>{project.year}</span>
+        </p>
+        <h3 className="mt-3 text-2xl font-semibold tracking-tight text-zinc-100">{project.title}</h3>
+        <p className="mt-3 text-[15px] leading-relaxed text-zinc-400">{project.description}</p>
+        <ul className="mt-5 flex flex-wrap gap-2">
+          {project.metrics.map((m) => (
+            <li key={m} className="rounded-full border border-violet-400/20 bg-violet-400/[0.07] px-3 py-1 text-xs text-violet-200">
+              {m}
+            </li>
+          ))}
+        </ul>
+        <ul className="mt-5 flex flex-wrap gap-1.5">
+          {project.stack.map((s) => (
+            <li key={s} className="chip">
+              {s}
+            </li>
+          ))}
+        </ul>
+        <div className="mt-auto pt-7">
+          <Links project={project} />
+        </div>
+      </div>
+    </article>
+  );
+}
+
+/** Compact card for the rest of the archive. */
+export default function ProjectCard({ project }: { project: ProjectItem }) {
+  const href = project.links.live ?? project.links.code;
+  return (
+    <article className="card group relative flex h-full flex-col p-6 transition hover:-translate-y-0.5 hover:border-white/15">
+      <p className="flex items-center justify-between font-mono text-xs text-zinc-500">
+        <span>{project.year}</span>
+        {project.metrics[0] && <span className="text-violet-300/80">{project.metrics[0]}</span>}
+      </p>
+      <h3 className="mt-4 text-lg font-medium text-zinc-100">
+        {href ? (
+          <a href={href} target="_blank" rel="noopener noreferrer" className="after:absolute after:inset-0">
+            {project.title}
+            <ArrowUpRight size={15} className="ml-1 inline text-zinc-500 transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-zinc-200" />
+          </a>
+        ) : (
+          project.title
+        )}
+      </h3>
+      <p className="mt-1 text-sm text-zinc-500">{project.tagline}</p>
+      <p className="mt-3 text-sm leading-relaxed text-zinc-400">{project.description}</p>
+      <ul className="mt-auto flex flex-wrap gap-1.5 pt-5">
+        {project.stack.slice(0, 4).map((s) => (
+          <li key={s} className="chip">
+            {s}
+          </li>
+        ))}
+      </ul>
+    </article>
+  );
+}
